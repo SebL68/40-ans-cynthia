@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cynthia 40 ans//Invitation//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cynthia-40-ans-20270306@cynthia.local
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:40 ans de Cynthia - samedi soir
+DESCRIPTION:Anniversaire de Cynthia - 40 ans. Rendez-vous le samedi soir.
+LOCATION:Salle de foot de Hochstatt
+END:VEVENT
+END:VCALENDAR

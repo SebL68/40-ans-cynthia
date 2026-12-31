@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101715" />
+    <meta name="description" content="Cynthia a 40 ans ! Rejoignez-nous le samedi 6 mars 2027 à la salle de foot de Hochstatt." />
+    <title>Cynthia a 40 ans — Le 6 mars 2027</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <script src="vendor/three.min.js" defer></script>
+    <script src="vendor/cannon.min.js" defer></script>
+    <script src="cake-game.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Retour en haut de la page">
+        <span class="brand-monogram">C</span>
+        <span class="brand-copy"><strong>40</strong><span>ans de Cynthia</span></span>
+      </a>
+      <span class="header-message">Une invitation à célébrer</span>
+      <a class="header-link" href="#rsvp">Je viens <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+          <source src="cynthia-40-ans-video.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+        <div class="hero-ring" aria-hidden="true"></div>
+        <div class="confetti" aria-hidden="true">
+          <span style="--x: 8%; --y: 18%; --r: 24deg; --d: 0s"></span>
+          <span style="--x: 16%; --y: 76%; --r: -18deg; --d: -2s"></span>
+          <span style="--x: 29%; --y: 10%; --r: 48deg; --d: -4s"></span>
+          <span style="--x: 43%; --y: 86%; --r: 12deg; --d: -1s"></span>
+          <span style="--x: 62%; --y: 12%; --r: -32deg; --d: -3s"></span>
+          <span style="--x: 76%; --y: 82%; --r: 38deg; --d: -5s"></span>
+          <span style="--x: 91%; --y: 24%; --r: -12deg; --d: -2s"></span>
+          <span style="--x: 94%; --y: 67%; --r: 52deg; --d: -4s"></span>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow light"><span></span> L’anniversaire de <span></span></p>
+          <h1 id="hero-title">
+            <span class="hero-name">Cynthia</span>
+            <span class="hero-age"><span class="age-number">40</span><span class="age-label">ans</span></span>
+          </h1>
+          <p class="hero-lead">Quarante ans, une soirée et <em>toutes les raisons de danser.</em></p>
+          <div class="hero-actions">
+            <a class="button button-yellow" href="#rsvp">Je confirme ma venue <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#details">Voir les détails <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+              <div class="meta-copy"><span>Quand</span><strong>Samedi 6 mars 2027</strong><span class="meta-actions"><a class="calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=40%20ans%20de%20Cynthia%20-%20samedi%20soir&amp;dates=20270306%2F20270307&amp;details=Anniversaire%20de%20Cynthia%20-%2040%20ans.%20Rendez-vous%20le%20samedi%20soir.&amp;location=Salle%20de%20foot%20de%20Hochstatt" title="Ouvrir Google Agenda" aria-label="Ajouter la date à l'agenda dans Google Agenda">Ajouter la date à l'agenda <span aria-hidden="true">↗</span></a><a class="ics-download" href="cynthia-40-ans.ics" download="cynthia-40-ans.ics" type="text/calendar" title="Télécharger le fichier agenda" aria-label="Télécharger le fichier agenda .ics">Fichier .ics <span aria-hidden="true">↓</span></a></span></div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div class="meta-copy"><span>Où</span><strong>Salle de foot de Hochstatt</strong><a class="meta-link meta-action" href="https://www.google.com/maps/search/?api=1&amp;query=Salle%20de%20foot%20Hochstatt" target="_blank" rel="noopener noreferrer" title="Ouvrir dans Google Maps" aria-label="Suivez le guide Ouvrir la salle de foot de Hochstatt dans Google Maps">Suivez le guide <span class="meta-link-arrow" aria-hidden="true">↗</span></a></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stamp" aria-hidden="true"><span>40</span><small>ans</small><b>✦</b></div>
+        <a class="scroll-cue" href="#details"><span>Découvrir</span><i></i></a>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>40 ANS</span><i>✦</i><span>BONNE HUMEUR</span><i>✦</i><span>GRANDE FÊTE</span><i>✦</i><span>CYNTHIA</span><i>✦</i>
+            <span>40 ANS</span><i>✦</i><span>BONNE HUMEUR</span><i>✦</i><span>GRANDE FÊTE</span><i>✦</i><span>CYNTHIA</span><i>✦</i>
+          </div>
+          <div class="marquee-group">
+            <span>40 ANS</span><i>✦</i><span>BONNE HUMEUR</span><i>✦</i><span>GRANDE FÊTE</span><i>✦</i><span>CYNTHIA</span><i>✦</i>
+            <span>40 ANS</span><i>✦</i><span>BONNE HUMEUR</span><i>✦</i><span>GRANDE FÊTE</span><i>✦</i><span>CYNTHIA</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+
+      <section class="section details" id="details">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">Le rendez-vous</p><h2>Une soirée à<br /><em>mémoriser.</em></h2></div>
+          <p>On met les <a class="confetti-trigger" href="https://www.youtube.com/shorts/TqbbPz6BoI4" target="_blank" rel="noopener noreferrer" aria-label="Regarder la vidéo : C'est quand que tu vas mettre des paillettes dans ma vie Kévin ?">paillettes</a>, on ressort les plus beaux pas de <a class="dance-trigger" href="https://open.spotify.com/intl-fr/track/0GjEhVFGZW8afUYGChu3Rr?si=0601c095ff364abb" target="_blank" rel="noopener noreferrer" aria-label="Écouter la musique de danse sur Spotify">danse</a> et on <button class="worship-trigger" id="worship-trigger" type="button" aria-haspopup="dialog" aria-controls="worship-modal">célèbre</button> Cynthia comme elle le mérite.</p>
+        </div>
+      </section>
+
+      <section class="rsvp-section" id="rsvp">
+        <div class="rsvp-card reveal">
+          <div class="rsvp-copy">
+            <p class="eyebrow light">Réponse souhaitée</p>
+            <h2>Vous serez<br /><em>des nôtres ?</em></h2>
+            <p>Une petite confirmation pour préparer la fête comme il se doit.</p>
+            <div class="rsvp-doodle" aria-hidden="true"><span>✦</span><p>À très vite<br />sur la piste !</p></div>
+          </div>
+          <form class="rsvp-form" id="rsvp-form">
+            <div class="form-heading"><span>Votre réponse</span><span>01 / 01</span></div>
+            <div class="field">
+              <label for="name">Votre nom <span aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Prénom et nom" required />
+            </div>
+            <div class="field">
+              <label for="adults">Nombre d’adultes</label>
+              <div class="input-suffix"><input id="adults" name="adults" type="number" min="1" value="1" inputmode="numeric" required /><span>adulte(s)</span></div>
+            </div>
+            <div class="field">
+              <label for="children">Nombre d’enfants</label>
+              <div class="input-suffix"><input id="children" name="children" type="number" min="0" value="0" inputmode="numeric" required /><span>enfant(s)</span></div>
+            </div>
+            <fieldset class="response-fieldset">
+              <legend>Vous serez là ?</legend>
+              <div class="response-options">
+                <button class="response-button response-yes" id="yes-button" type="button" aria-pressed="false"><span class="button-check" aria-hidden="true">✓</span><span>Oui, avec plaisir !</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+                <div class="no-zone" id="no-zone"><span class="no-zone-caption" aria-hidden="true">ou</span><button class="response-button response-no" id="no-button" type="button" aria-disabled="true" tabindex="-1">Non <span aria-hidden="true">↗</span></button></div>
+              </div>
+            </fieldset>
+            <input type="hidden" id="attendance" name="attendance" value="" />
+            <button class="submit-button" id="submit-button" type="button" disabled><span>Confirmer ma présence</span><span aria-hidden="true">↗</span></button>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="cake-game-section" id="cake-game" aria-labelledby="cake-game-title">
+        <div class="cake-game-heading reveal">
+          <div><p class="eyebrow">À vous de jouer</p><h2 id="cake-game-title">Coupez le <em>gâteau.</em></h2></div>
+        </div>
+        <div class="cake-game reveal">
+          <div class="cake-game__stage">
+            <canvas id="cake-canvas" data-tool="cut" aria-label="Gâteau d’anniversaire 3D interactif. Choisissez l’outil Couteau pour couper ou Main pour déplacer les morceaux."></canvas>
+            <p class="cake-game__hint" id="cake-game-hint">Glissez depuis n’importe où pour couper</p>
+            <p class="cake-game__fallback" id="cake-game-fallback" hidden></p>
+          </div>
+          <div class="cake-game__toolbar">
+            <div class="cake-game__tools" role="group" aria-label="Outil du jeu">
+              <button class="cake-game__tool is-active" type="button" data-cake-tool="cut" aria-pressed="true">Couteau</button>
+              <button class="cake-game__tool" type="button" data-cake-tool="hand" aria-pressed="false">Main</button>
+            </div>
+            <span id="cake-game-status" role="status" aria-live="polite">Gâteau entier</span>
+            <button id="cake-game-reset" type="button">Recommencer <span aria-hidden="true">↻</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing reveal">
+        <p class="eyebrow">Préparez-vous à faire la fête</p>
+        <h2>40 ans de <em>Cynthia.</em></h2>
+        <p>Samedi 6 mars 2027 · Hochstatt</p>
+        <a href="#rsvp">Je confirme ma venue <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="footer-brand" href="#top">C <span>✦</span> 40</a><a href="#top">Haut de page ↑</a></footer>
+
+    <dialog class="worship-modal" id="worship-modal" aria-labelledby="worship-title">
+      <div class="worship-modal__card">
+        <button class="worship-modal__close" id="worship-modal-close" type="button" aria-label="Fermer le GIF">×</button>
+        <p class="eyebrow">Un culte tout spécial</p>
+        <h2 id="worship-title">40 ans de Cynthia</h2>
+        <img class="worship-modal__gif" id="worship-gif" data-src="cat-worship.gif" alt="Cynthia déguisée en reine entourée de chats en smoking" width="640" height="360" />
+        <p class="worship-modal__caption">La cérémonie est officiellement ouverte. 🙏🐾</p>
+      </div>
+    </dialog>
+
+  </body>
+</html>
