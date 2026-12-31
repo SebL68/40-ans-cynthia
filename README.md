@@ -21,7 +21,7 @@ Ouvrez simplement `index.html` dans votre navigateur. Aucune installation ou com
 
 ## Formulaire
 
-Le formulaire demande le nom, le **nombre d’adultes (1 par défaut)** puis le **nombre d’enfants (0 par défaut)**. Il envoie ces informations, ainsi que la présence, au Web App Apps Script qui les ajoute au Google Sheet. Le bouton « Non » reste à sa position par défaut dans le formulaire, puis se déplace uniquement dans les limites du formulaire en position `absolute` lorsqu’on l’atteint directement (survol, focus, clavier ou tactile). Il n’utilise jamais `position: fixed`. Seul « Oui » permet de confirmer la présence.
+Le formulaire demande le nom, le **nombre d’adultes (1 par défaut)** puis le **nombre d’enfants (0 par défaut)**. Il envoie ces informations, ainsi que la présence, au Web App Apps Script qui les ajoute au Google Sheet. Le bouton « Non » se déplace à chaque clic (ou activation clavier équivalente) et affiche directement dans son libellé les messages « Vraiment ? », « 🥺 👉👈 » puis « Bon, ok, mais avec excuse vraiment valable ». Après le troisième clic, il revient dans sa case d’origine et devient valide : on peut le sélectionner puis envoyer une réponse « Non ». Les messages du jeu n’apparaissent plus dans une zone séparée sous le formulaire. Le bouton se déplace uniquement dans les limites du formulaire en position `absolute` et n’utilise jamais `position: fixed`.
 
 - **Ajouter la date à l’agenda** ouvre Google Agenda, ce qui fonctionne sur ordinateur et mobile. Le lien **Fichier .ics** télécharge `cynthia-40-ans.ics` pour un import natif, notamment sur téléphone. L’événement est en journée complète avec la mention « samedi soir », aucune heure précise n’ayant été fournie.
 - **Suivez le guide** ouvre la recherche du lieu dans Google Maps.
@@ -31,6 +31,6 @@ Le formulaire demande le nom, le **nombre d’adultes (1 par défaut)** puis le 
 
 ## Jeu du gâteau
 
-En bas de la page, le gâteau 3D peut être touché ou coupé en glissant à la souris ou au doigt. L’outil **Couteau** permet de commencer le geste depuis n’importe où sur la zone de jeu ; la direction définit le plan de coupe, et plusieurs traits successifs coupent même sans relâcher le doigt. L’outil **Main** permet d’attraper et de déplacer les morceaux. Les frottements limitent les glissades au repos ; pencher le téléphone fait glisser le gâteau du même côté à l’écran, tout en orientant légèrement la caméra. Le nombre de morceaux n’est pas limité. Le bouton **Recommencer** réinitialise le gâteau.
+En bas de la page, le gâteau 3D peut être touché ou coupé en glissant à la souris ou au doigt. L’outil **Couteau** permet de commencer le geste depuis n’importe où sur la zone de jeu ; la direction définit le plan de coupe, et plusieurs traits successifs coupent même sans relâcher le doigt. L’outil **Main** permet d’attraper et de déplacer les morceaux. Les frottements limitent les glissades au repos. Le jeu n’utilise aucun capteur du téléphone et ne demande aucune autorisation de motion ou d’orientation. Le nombre de morceaux n’est pas limité. Le bouton **Recommencer** réinitialise le gâteau.
 
 Le site utilise un thème sombre et des polices système. Les services externes sont Google Maps, Google Agenda, YouTube et le Web App Apps Script. Le Web App doit être déployé avec l’accès **Tout le monde** pour permettre les envois depuis le site.

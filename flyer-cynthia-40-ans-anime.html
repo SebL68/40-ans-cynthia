@@ -6,7 +6,7 @@
   <title>Flyer animé — Cynthia 40 ans</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: #101715; }
+    html, body { margin: 0; min-height: 100%; background: #171412; }
     body { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
     .flyer {
       position: relative;
@@ -14,7 +14,7 @@
       aspect-ratio: 864 / 1154;
       overflow: hidden;
       border-radius: 18px;
-      background: #101715;
+      background: #171412;
       box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
       isolation: isolate;
     }
@@ -71,18 +71,18 @@
     <svg class="flyer__svg" viewBox="0 0 864 1154" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="glassFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff4c7" stop-opacity=".28" />
-          <stop offset="1" stop-color="#efc65b" stop-opacity=".08" />
+          <stop offset="0" stop-color="#f7f0e4" stop-opacity=".28" />
+          <stop offset="1" stop-color="#d6a84f" stop-opacity=".08" />
         </linearGradient>
         <g id="coupe">
-          <path d="M-46-92 Q-42-28 0-18 Q42-28 46-92 Z" fill="url(#glassFill)" stroke="#ffe6a3" stroke-width="3" />
-          <path d="M-36-75 Q0-60 36-75 M0-18 V62 M-30 62 H30 M-46-92 Q0-80 46-92" fill="none" stroke="#ffe6a3" stroke-width="3" stroke-linecap="round" />
-          <path d="M-30-48 Q0-38 30-48" fill="none" stroke="#fff4c7" stroke-opacity=".65" stroke-width="2" />
-          <circle cx="-20" cy="-52" r="4" fill="#fff4c7">
+          <path d="M-46-92 Q-42-28 0-18 Q42-28 46-92 Z" fill="url(#glassFill)" stroke="#d6a84f" stroke-width="3" />
+          <path d="M-36-75 Q0-60 36-75 M0-18 V62 M-30 62 H30 M-46-92 Q0-80 46-92" fill="none" stroke="#d6a84f" stroke-width="3" stroke-linecap="round" />
+          <path d="M-30-48 Q0-38 30-48" fill="none" stroke="#f7f0e4" stroke-opacity=".65" stroke-width="2" />
+          <circle cx="-20" cy="-52" r="4" fill="#f7f0e4">
             <animate attributeName="cy" values="-52;-25;-52" dur="1.8s" repeatCount="indefinite" />
             <animate attributeName="opacity" values=".25;1;.25" dur="1.8s" repeatCount="indefinite" />
           </circle>
-          <circle cx="18" cy="-42" r="3" fill="#fff4c7">
+          <circle cx="18" cy="-42" r="3" fill="#f7f0e4">
             <animate attributeName="cy" values="-42;-20;-42" dur="2.2s" repeatCount="indefinite" />
             <animate attributeName="opacity" values=".2;1;.2" dur="2.2s" repeatCount="indefinite" />
           </circle>
@@ -110,7 +110,7 @@
       </g>
 
       <!-- Twinkling New Year's sparkles. -->
-      <g fill="#fff0a6">
+      <g fill="#d6a84f">
         <circle cx="92" cy="350" r="5"><animate attributeName="opacity" values=".15;1;.15" dur="2.4s" repeatCount="indefinite" /></circle>
         <circle cx="770" cy="330" r="4"><animate attributeName="opacity" values=".2;1;.2" dur="3s" begin="-.8s" repeatCount="indefinite" /></circle>
         <circle cx="710" cy="690" r="5"><animate attributeName="opacity" values=".15;1;.15" dur="2.7s" begin="-1.4s" repeatCount="indefinite" /></circle>
@@ -122,7 +122,7 @@
     <div class="confetti" id="confetti" aria-hidden="true"></div>
   </main>
   <script>
-    const colors = ['#efc65b', '#f08b78', '#91bda7', '#fffdf8', '#e98573'];
+    const colors = ['#d6a84f', '#b87333', '#c97b6b', '#7c8ba1', '#f7f0e4'];
     const confetti = document.querySelector('#confetti');
     for (let i = 0; i < 36; i += 1) {
       const piece = document.createElement('span');

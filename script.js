@@ -23,7 +23,7 @@ function celebrateWithConfetti() {
   const container = document.createElement('div');
   container.className = 'rsvp-confetti';
   container.setAttribute('aria-hidden', 'true');
-  const colors = ['#efc65b', '#f08b78', '#91bda7', '#fffdf8'];
+  const colors = ['#d6a84f', '#b87333', '#c97b6b', '#7c8ba1', '#f7f0e4'];
   const count = window.innerWidth < 520 ? 36 : 64;
 
   for (let index = 0; index < count; index += 1) {
@@ -96,10 +96,15 @@ document.querySelectorAll('.ics-download').forEach((link) => {
   link.addEventListener('click', downloadCalendar);
 });
 
-// Keep "Non" in its default form position until its first direct interaction.
-// It then moves only inside the form, using document coordinates.
-let lastDodge = 0;
+// The "Non" button shows three messages in itself, then becomes selectable.
 let hasRoamed = false;
+let noDodgeCount = 0;
+let noIsValid = false;
+const noMessages = [
+  'Vraiment ?',
+  '🥺 👉👈',
+  'Bon, ok, mais avec excuse vraiment valable',
+];
 
 function placeNoButton(initial = false) {
   if (!hasRoamed) {
@@ -130,20 +135,37 @@ function placeNoButton(initial = false) {
   noButton.style.top = `${y}px`;
 }
 
-function showNoMessage() {
-  formStatus.textContent = 'Le « Non » a filé ! Choisissez « Oui, avec plaisir ! » pour confirmer votre présence.';
-  formStatus.className = 'form-status is-visible is-playful';
+function makeNoValid() {
+  noIsValid = true;
+
+  // Return to the button's original container after the final message.
+  noZone.appendChild(noButton);
+  noButton.classList.remove('roaming-absolute');
+  noZone.classList.remove('has-roamed');
+  noButton.style.left = '0px';
+  noButton.style.top = '0px';
+  noButton.setAttribute('aria-disabled', 'false');
+  noButton.setAttribute('aria-pressed', 'false');
+  noButton.tabIndex = 0;
+  noButton.classList.add('is-valid');
+}
+
+function selectNo() {
+  attendanceInput.value = 'no';
+  noButton.classList.add('is-selected');
+  noButton.setAttribute('aria-pressed', 'true');
+  yesButton.classList.remove('is-selected');
+  yesButton.setAttribute('aria-pressed', 'false');
+  submitButton.disabled = false;
+  submitButton.querySelector('span').textContent = 'Confirmer ma réponse';
+  formStatus.className = 'form-status';
+  formStatus.textContent = '';
 }
 
 function dodgeNo(event) {
-  if (event && ['pointerdown', 'touchstart', 'click', 'keydown'].includes(event.type)) {
-    event.preventDefault();
-  }
+  if (noIsValid) return;
+  event.preventDefault();
 
-  // Avoid a rapid loop if the moving button passes under the pointer again.
-  const now = Date.now();
-  if (now - lastDodge < 120) return;
-  lastDodge = now;
   if (!hasRoamed) {
     // Preserve the current visual position while moving to document coordinates.
     const rect = noButton.getBoundingClientRect();
@@ -156,28 +178,35 @@ function dodgeNo(event) {
     hasRoamed = true;
     noZone.classList.add('has-roamed');
   }
-  placeNoButton();
 
-  noZone.classList.remove('is-dodging');
-  void noZone.offsetWidth;
-  noZone.classList.add('is-dodging');
+  noDodgeCount += 1;
+  const message = noMessages[noDodgeCount - 1];
+  noButton.textContent = message;
+  noButton.classList.add('has-message');
+  noButton.setAttribute('aria-label', `Non — ${message}`);
+
+  if (noDodgeCount >= noMessages.length) {
+    makeNoValid();
+    return;
+  }
+  placeNoButton();
 }
 
-noButton.addEventListener('pointerenter', dodgeNo);
-noButton.addEventListener('focus', dodgeNo);
-noButton.addEventListener('pointerdown', dodgeNo);
-noButton.addEventListener('touchstart', dodgeNo, { passive: false });
-noButton.addEventListener('click', (event) => {
+function handleNoClick(event) {
   event.preventDefault();
   event.stopPropagation();
+  if (noIsValid) {
+    selectNo();
+    return;
+  }
   dodgeNo(event);
-  showNoMessage();
-});
+}
+
+noButton.setAttribute('aria-pressed', 'false');
+noButton.addEventListener('click', handleNoClick);
 noButton.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault();
-    dodgeNo(event);
-    showNoMessage();
+    handleNoClick(event);
   }
 });
 
@@ -188,7 +217,10 @@ yesButton.addEventListener('click', () => {
   attendanceInput.value = 'yes';
   yesButton.classList.add('is-selected');
   yesButton.setAttribute('aria-pressed', 'true');
+  noButton.classList.remove('is-selected');
+  noButton.setAttribute('aria-pressed', 'false');
   submitButton.disabled = false;
+  submitButton.querySelector('span').textContent = 'Confirmer ma présence';
   formStatus.className = 'form-status';
   formStatus.textContent = '';
 });
@@ -198,8 +230,10 @@ nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
 async function handleRsvp() {
   if (isSubmitting) return;
 
-  if (attendanceInput.value !== 'yes') {
-    showNoMessage();
+  const attendance = attendanceInput.value;
+  if (attendance !== 'yes' && attendance !== 'no') {
+    formStatus.textContent = 'Choisissez « Oui » ou « Non » pour confirmer votre réponse.';
+    formStatus.className = 'form-status is-visible is-playful';
     return;
   }
 
@@ -236,20 +270,24 @@ async function handleRsvp() {
         name,
         adults: String(adults),
         children: String(children),
-        attendance: 'yes',
+        attendance,
       }),
     });
 
-    formStatus.textContent = `Merci ${name} ! Votre réponse pour ${guests} a été envoyée.`;
+    if (attendance === 'yes') {
+      formStatus.textContent = `Merci ${name} ! Votre réponse pour ${guests} a été envoyée.`;
+      celebrateWithConfetti();
+    } else {
+      formStatus.textContent = `Merci ${name} ! Votre réponse « Non » a été envoyée.`;
+    }
     formStatus.className = 'form-status is-visible is-success';
-    celebrateWithConfetti();
   } catch (error) {
     formStatus.textContent = 'L’envoi a échoué. Vérifiez votre connexion puis réessayez.';
     formStatus.className = 'form-status is-visible is-error';
   } finally {
     isSubmitting = false;
-    submitButton.disabled = attendanceInput.value !== 'yes';
-    submitLabel.textContent = 'Confirmer ma présence';
+    submitButton.disabled = attendanceInput.value !== 'yes' && attendanceInput.value !== 'no';
+    submitLabel.textContent = attendanceInput.value === 'no' ? 'Confirmer ma réponse' : 'Confirmer ma présence';
   }
 }
 

@@ -44,8 +44,6 @@
   let scene;
   let camera;
   let world;
-  let cakeTableContactMaterial;
-  let cakeCakeContactMaterial;
   let pieces = [];
   let sprinkles = [];
   let activePointer = null;
@@ -54,10 +52,6 @@
   let cutCount = 0;
   let running = false;
   let lastTime = 0;
-  let orientationListening = false;
-  let orientationPermissionRequested = false;
-  const orientationTarget = { x: 0, y: 0 };
-  const orientationCurrent = { x: 0, y: 0 };
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -371,7 +365,7 @@
   function addTable() {
     const tableMesh = new THREE.Mesh(
       new THREE.CylinderGeometry(4.4, 4.4, 0.3, 64),
-      new THREE.MeshStandardMaterial({ color: 0x1d332d, roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ color: 0x302925, roughness: 0.85 })
     );
     tableMesh.position.y = -0.15;
     tableMesh.receiveShadow = true;
@@ -387,7 +381,7 @@
 
     const standMesh = new THREE.Mesh(
       new THREE.CylinderGeometry(2.45, 2.55, 0.2, 64),
-      new THREE.MeshStandardMaterial({ color: 0xfffdf8, roughness: 0.55 })
+      new THREE.MeshStandardMaterial({ color: 0xf7f0e4, roughness: 0.55 })
     );
     standMesh.position.y = 0.1;
     standMesh.castShadow = true;
@@ -412,7 +406,7 @@
 
     const rim = new THREE.Mesh(
       new THREE.TorusGeometry(4.25, 0.06, 8, 64),
-      new THREE.MeshStandardMaterial({ color: 0xefc65b, roughness: 0.5 })
+      new THREE.MeshStandardMaterial({ color: 0xd6a84f, roughness: 0.5 })
     );
     rim.rotation.x = Math.PI / 2;
     rim.position.y = 0.05;
@@ -439,7 +433,7 @@
   }
 
   function createSprinkles() {
-    const colors = [0xefc65b, 0xf08b78, 0x91bda7, 0xfffdf8];
+    const colors = [0xd6a84f, 0xb87333, 0xc97b6b, 0x7c8ba1, 0xf7f0e4];
     for (let index = 0; index < 26; index += 1) {
       const angle = Math.random() * Math.PI * 2;
       const radius = Math.sqrt(Math.random()) * 1.65;
@@ -666,105 +660,6 @@
     return cutPieces;
   }
 
-  function handleDeviceOrientation(event) {
-    if (event.beta === null && event.gamma === null) return;
-    const beta = Number.isFinite(event.beta) ? event.beta : 0;
-    const gamma = Number.isFinite(event.gamma) ? event.gamma : 0;
-    const screenAngle = window.screen && window.screen.orientation && Number.isFinite(window.screen.orientation.angle)
-      ? window.screen.orientation.angle
-      : (Number.isFinite(window.orientation) ? window.orientation : 0);
-    const normalizedAngle = ((screenAngle % 360) + 360) % 360;
-    let horizontalTilt = gamma;
-    let verticalTilt = beta;
-    if (normalizedAngle === 90) {
-      horizontalTilt = beta;
-      verticalTilt = -gamma;
-    } else if (normalizedAngle === 180) {
-      horizontalTilt = -gamma;
-      verticalTilt = -beta;
-    } else if (normalizedAngle === 270) {
-      horizontalTilt = -beta;
-      verticalTilt = gamma;
-    }
-    orientationTarget.x = THREE.MathUtils.clamp(horizontalTilt, -35, 35) / 35;
-    orientationTarget.y = THREE.MathUtils.clamp(verticalTilt, -35, 35) / 35;
-  }
-
-  function enableDeviceOrientation() {
-    if (orientationListening || orientationPermissionRequested) return;
-    const OrientationEvent = window.DeviceOrientationEvent;
-    if (!OrientationEvent) return;
-
-    if (typeof OrientationEvent.requestPermission === 'function') {
-      orientationPermissionRequested = true;
-      OrientationEvent.requestPermission()
-        .then((response) => {
-          if (response !== 'granted') {
-            orientationPermissionRequested = false;
-            return;
-          }
-          window.addEventListener('deviceorientation', handleDeviceOrientation);
-          orientationListening = true;
-        })
-        .catch(() => {
-          orientationPermissionRequested = false;
-        });
-      return;
-    }
-
-    window.addEventListener('deviceorientation', handleDeviceOrientation);
-    orientationListening = true;
-  }
-
-  function updateCameraFromOrientation() {
-    orientationCurrent.x += (orientationTarget.x - orientationCurrent.x) * 0.08;
-    orientationCurrent.y += (orientationTarget.y - orientationCurrent.y) * 0.08;
-    const yaw = orientationCurrent.x * 0.5;
-    camera.position.set(
-      Math.sin(yaw) * 9.2,
-      4.4 + orientationCurrent.y * 1.4,
-      Math.cos(yaw) * 9.2
-    );
-    camera.lookAt(0, 1, 0);
-    camera.updateMatrixWorld(true);
-  }
-
-  function updateTiltPhysics() {
-    const yaw = orientationCurrent.x * 0.5;
-    const lateralGravity = orientationCurrent.x * 5.5;
-    const tilted = Math.abs(orientationCurrent.x) >= 0.12;
-    world.gravity.set(
-      Math.cos(yaw) * lateralGravity,
-      -9.82,
-      -Math.sin(yaw) * lateralGravity
-    );
-
-    if (cakeTableContactMaterial) {
-      cakeTableContactMaterial.friction = tilted ? 0.001 : 0.35;
-    }
-    if (cakeCakeContactMaterial) {
-      cakeCakeContactMaterial.friction = tilted ? 0.001 : 0.25;
-    }
-    if (!tilted) {
-      pieces.forEach((piece) => {
-        piece.body.linearDamping = piece.body.mass === 0 ? 0.22 : 0.32;
-      });
-      return;
-    }
-
-    pieces.forEach((piece) => {
-      const body = piece.body;
-      if (body.mass === 0) {
-        body.mass = 4;
-        body.type = CANNON.Body.DYNAMIC;
-        body.updateMassProperties();
-      }
-      body.linearDamping = 0.08;
-      body.wakeUp();
-    });
-    releaseSprinkles();
-  }
-
   function updateRay(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
     pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
@@ -909,7 +804,6 @@
     canvas.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       if (activePointer) return;
-      enableDeviceOrientation();
       const hit = getCakeHit(event.clientX, event.clientY);
       if (tool === 'hand' && !hit) return;
 
@@ -955,12 +849,10 @@
     canvas.addEventListener('pointercancel', (event) => finishPointer(event, true));
     toolButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        enableDeviceOrientation();
         setTool(button.dataset.cakeTool);
       });
     });
     resetButton.addEventListener('click', () => {
-      enableDeviceOrientation();
       resetGame();
     });
   }
@@ -981,8 +873,6 @@
     requestAnimationFrame(animate);
     const delta = Math.min((time - lastTime) / 1000 || 1 / 60, 0.05);
     lastTime = time;
-    updateCameraFromOrientation();
-    updateTiltPhysics();
     world.step(1 / 60, delta, 3);
     const damping = Math.pow(0.998, delta * 60);
 
@@ -1030,7 +920,7 @@
     camera.position.set(0, 4.4, 9.2);
     camera.lookAt(0, 1, 0);
 
-    scene.add(new THREE.HemisphereLight(0xfff4df, 0x1d332d, 1.15));
+    scene.add(new THREE.HemisphereLight(0xf7f0e4, 0x24201d, 1.15));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
     keyLight.position.set(4, 8, 6);
     keyLight.castShadow = true;
@@ -1040,7 +930,7 @@
     keyLight.shadow.camera.top = 6;
     keyLight.shadow.camera.bottom = -6;
     scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xf08b78, 0.45);
+    const fillLight = new THREE.DirectionalLight(0xc97b6b, 0.45);
     fillLight.position.set(-5, 3, -4);
     scene.add(fillLight);
 
@@ -1048,11 +938,11 @@
     world.gravity.set(0, -9.82, 0);
     world.broadphase = new CANNON.NaiveBroadphase();
     world.solver.iterations = 12;
-    cakeTableContactMaterial = new CANNON.ContactMaterial(cakePhysicsMaterial, tablePhysicsMaterial, {
+    const cakeTableContactMaterial = new CANNON.ContactMaterial(cakePhysicsMaterial, tablePhysicsMaterial, {
       friction: 0.35,
       restitution: 0.05,
     });
-    cakeCakeContactMaterial = new CANNON.ContactMaterial(cakePhysicsMaterial, cakePhysicsMaterial, {
+    const cakeCakeContactMaterial = new CANNON.ContactMaterial(cakePhysicsMaterial, cakePhysicsMaterial, {
       friction: 0.25,
       restitution: 0.12,
     });
@@ -1062,12 +952,6 @@
     addTable();
     resetGame();
     bindEvents();
-    if (
-      typeof window.DeviceOrientationEvent !== 'undefined' &&
-      typeof window.DeviceOrientationEvent.requestPermission !== 'function'
-    ) {
-      enableDeviceOrientation();
-    }
     resize();
     window.addEventListener('resize', resize);
     if ('ResizeObserver' in window) {
